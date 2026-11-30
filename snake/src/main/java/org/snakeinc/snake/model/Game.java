@@ -44,7 +44,7 @@ public final class Game {
     }
 
     public Game(GameConfig config) {
-        this(config, new Random(), List.of(new KeepApples(1), new GoldenAppleOnScore(10), new WallSpawner(5)));
+        this(config, new Random(), List.of(new KeepApples(1), new GoldenAppleOnScore(10), new WallSpawner(5, 4)));
     }
 
     public Game(GameConfig config, RandomGenerator random, List<Spawner> spawners) {
