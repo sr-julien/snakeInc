@@ -13,7 +13,9 @@ import org.snakeinc.snake.model.entity.BoardEntity;
 import org.snakeinc.snake.model.grid.Direction;
 import org.snakeinc.snake.model.grid.Grid;
 import org.snakeinc.snake.model.grid.Position;
+import org.snakeinc.snake.model.spawner.GoldenAppleOnScore;
 import org.snakeinc.snake.model.spawner.KeepApples;
+import org.snakeinc.snake.model.spawner.WallSpawner;
 import org.snakeinc.snake.model.spawner.Spawner;
 
 /**
@@ -42,7 +44,7 @@ public final class Game {
     }
 
     public Game(GameConfig config) {
-        this(config, new Random(), List.of(new KeepApples(1)));
+        this(config, new Random(), List.of(new KeepApples(1), new GoldenAppleOnScore(10), new WallSpawner(5)));
     }
 
     public Game(GameConfig config, RandomGenerator random, List<Spawner> spawners) {
