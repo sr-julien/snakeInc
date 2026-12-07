@@ -9,6 +9,10 @@ interface SnakeState {
 
     boolean canCrossWalls();
 
+    boolean isInvincible();
+
+    boolean isGhost();
+
     SnakeState withInvincibility(int ticks);
 
     SnakeState withGhost(int ticks);

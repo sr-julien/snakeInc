@@ -45,6 +45,27 @@ class SnakeTest {
     }
 
     @Test
+    void power_up_state_reports_active_effects_and_their_expiration() {
+        Snake snake = new Snake(new Position(5, 5), Direction.RIGHT);
+
+        assertFalse(snake.isInvincible());
+        assertFalse(snake.isGhost());
+
+        snake.becomeInvincible(2);
+        snake.becomeGhost(1);
+        assertTrue(snake.isInvincible());
+        assertTrue(snake.isGhost());
+
+        snake.updateState();
+        assertTrue(snake.isInvincible());
+        assertFalse(snake.isGhost());
+
+        snake.updateState();
+        assertFalse(snake.isInvincible());
+        assertFalse(snake.isGhost());
+    }
+
+    @Test
     void tail_is_not_an_obstacle_when_not_growing() {
         Snake snake = new Snake(new Position(5, 5), Direction.RIGHT);
         snake.grow(1);

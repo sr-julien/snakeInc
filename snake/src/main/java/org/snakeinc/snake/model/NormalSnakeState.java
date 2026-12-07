@@ -13,6 +13,16 @@ final class NormalSnakeState implements SnakeState {
     }
 
     @Override
+    public boolean isInvincible() {
+        return false;
+    }
+
+    @Override
+    public boolean isGhost() {
+        return false;
+    }
+
+    @Override
     public SnakeState withInvincibility(int ticks) {
         return new InvincibleSnakeState(ticks);
     }

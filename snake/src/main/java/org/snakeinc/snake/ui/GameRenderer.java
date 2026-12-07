@@ -16,6 +16,8 @@ public final class GameRenderer {
 
     private static final Color SNAKE_COLOR = Color.GREEN;
     private static final Color SNAKE_BORDER_COLOR = Color.GREEN.darker();
+    private static final Color INVINCIBLE_SNAKE_COLOR = new Color(255, 215, 0);
+    private static final int GHOST_ALPHA = 110;
     private static final Color RED_APPLE_COLOR = new Color(220, 40, 40);
     private static final Color GOLDEN_APPLE_COLOR = new Color(255, 215, 0);
     private static final Color STAR_APPLE_COLOR = new Color(230, 70, 220);
@@ -36,8 +38,16 @@ public final class GameRenderer {
         for (BoardEntity entity : game.board().entities()) {
             drawEntity(g, entity);
         }
+        Color snakeColor = game.snake().isInvincible() ? INVINCIBLE_SNAKE_COLOR : SNAKE_COLOR;
+        Color snakeBorderColor = game.snake().isInvincible()
+                ? INVINCIBLE_SNAKE_COLOR.darker()
+                : SNAKE_BORDER_COLOR;
+        if (game.snake().isGhost()) {
+            snakeColor = withAlpha(snakeColor, GHOST_ALPHA);
+            snakeBorderColor = withAlpha(snakeBorderColor, GHOST_ALPHA);
+        }
         for (Position segment : game.snake().body()) {
-            drawSnakeSegment(g, segment);
+            drawSnakeSegment(g, segment, snakeColor, snakeBorderColor);
         }
     }
 
@@ -76,14 +86,18 @@ public final class GameRenderer {
         g.fillRect(x, y, tileSize, tileSize);
     }
 
-    private void drawSnakeSegment(Graphics2D g, Position segment) {
+    private void drawSnakeSegment(Graphics2D g, Position segment, Color color, Color borderColor) {
         int x = pixel(segment.x());
         int y = pixel(segment.y());
-        g.setColor(SNAKE_COLOR);
+        g.setColor(color);
         g.fillRect(x, y, tileSize, tileSize);
-        g.setColor(SNAKE_BORDER_COLOR);
+        g.setColor(borderColor);
         g.setStroke(new BasicStroke(2));
         g.drawRect(x, y, tileSize, tileSize);
+    }
+
+    private Color withAlpha(Color color, int alpha) {
+        return new Color(color.getRed(), color.getGreen(), color.getBlue(), alpha);
     }
 
     private int pixel(int tileCoordinate) {

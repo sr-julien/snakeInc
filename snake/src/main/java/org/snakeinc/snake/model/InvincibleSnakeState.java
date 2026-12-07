@@ -17,6 +17,16 @@ final class InvincibleSnakeState extends TimedSnakeState {
     }
 
     @Override
+    public boolean isInvincible() {
+        return true;
+    }
+
+    @Override
+    public boolean isGhost() {
+        return false;
+    }
+
+    @Override
     protected SnakeState withRemainingTicks(int ticks) {
         return new InvincibleSnakeState(ticks);
     }

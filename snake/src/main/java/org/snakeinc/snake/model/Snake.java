@@ -71,6 +71,14 @@ public final class Snake {
         return state.canCrossWalls();
     }
 
+    public boolean isInvincible() {
+        return state.isInvincible();
+    }
+
+    public boolean isGhost() {
+        return state.isGhost();
+    }
+
     public void becomeInvincible(int ticks) {
         validateDuration(ticks);
         state = state.withInvincibility(ticks);

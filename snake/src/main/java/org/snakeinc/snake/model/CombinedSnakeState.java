@@ -21,6 +21,16 @@ final class CombinedSnakeState implements SnakeState {
     }
 
     @Override
+    public boolean isInvincible() {
+        return first.isInvincible() || second.isInvincible();
+    }
+
+    @Override
+    public boolean isGhost() {
+        return first.isGhost() || second.isGhost();
+    }
+
+    @Override
     public SnakeState withInvincibility(int ticks) {
         return new CombinedSnakeState(first.withInvincibility(ticks), second);
     }
