@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.HttpStatus;
+
 @RestController
 @RequestMapping("/players")
 public class PlayerController {
@@ -16,6 +17,11 @@ public class PlayerController {
 
     public PlayerController(PlayerRepository playerRepository) {
         this.playerRepository = playerRepository;
+    }
+
+    @GetMapping("/all")
+    public Iterable<Player> getAllPlayers() {
+        return playerRepository.findAll();
     }
 
     @GetMapping("/exists")
