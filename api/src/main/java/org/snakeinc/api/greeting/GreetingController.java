@@ -16,6 +16,6 @@ public class GreetingController {
 
     @GetMapping("/structured")
     public Greeting greetStructured(@RequestParam String myName) {
-        return new Greeting(myName);
+        return new Greeting("Hello " + myName);
     }
 }
